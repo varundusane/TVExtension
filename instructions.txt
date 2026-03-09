@@ -1,0 +1,1 @@
+https://tradeprime.centralindia.cloudapp.azure.com/tradingview/webhook/nifty/ '{"symbol":"XAUUSDT","action":"BUY"}'

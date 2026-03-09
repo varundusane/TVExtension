@@ -1,0 +1,54 @@
+// ============================================================
+// TradingView Signal Capture Helper — Pine Script v5
+// ------------------------------------------------------------
+// ADD THIS TO YOUR EXISTING STRATEGY/INDICATOR:
+// 
+// This script uses alertcondition() which does NOT require a
+// paid account — it just defines conditions. Our extension
+// detects the visual label shapes drawn on the chart.
+//
+// More importantly: add these plotshape() calls to your script
+// so the BUY/SELL labels appear with EXACT known colors that
+// our extension can reliably detect.
+// ============================================================
+
+//@version=5
+indicator("Signal Helper (add to your script)", overlay=true)
+
+// ── Replace these with YOUR actual buy/sell conditions ──────
+// Example: simple MA cross — swap with your real signals
+fast = ta.ema(close, 9)
+slow = ta.ema(close, 21)
+
+buySignal  = ta.crossover(fast, slow)
+sellSignal = ta.crossunder(fast, slow)
+
+// ── Plot labels with EXACT colors our extension detects ─────
+// BUY: rgb(8, 153, 129)  = #089981  (TV default bull green)
+// SELL: rgb(242, 54, 69) = #f23645  (TV default bear red)
+
+plotshape(
+  buySignal,
+  title    = "BUY",
+  text     = "BUY",
+  style    = shape.labelup,
+  location = location.belowbar,
+  color    = color.rgb(8, 153, 129),   // <-- exact green our extension checks
+  textcolor= color.white,
+  size     = size.normal
+)
+
+plotshape(
+  sellSignal,
+  title    = "SELL",
+  text     = "SELL",
+  style    = shape.labeldown,
+  location = location.abovebar,
+  color    = color.rgb(242, 54, 69),   // <-- exact red our extension checks
+  textcolor= color.white,
+  size     = size.normal
+)
+
+// ── Optional: data window signal (helps with debugging) ─────
+plot(buySignal  ? 1 : 0, title="BUY_SIGNAL",  display=display.data_window)
+plot(sellSignal ? 1 : 0, title="SELL_SIGNAL", display=display.data_window)
